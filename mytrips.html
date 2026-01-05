@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELOCITY | My Trips</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-glow: #00f2ff;
+            --accent: #ff00c8;
+            --glass: rgba(255, 255, 255, 0.05);
+            --bg-dark: #05070a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            min-height: 100vh;
+        }
+
+        /* --- HEADER --- */
+        header {
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .logo { font-family: 'Orbitron', sans-serif; color: var(--primary-glow); text-decoration: none; font-weight: bold; }
+
+        /* --- DASHBOARD LAYOUT --- */
+        .container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .page-title {
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 15px;
+        }
+
+        .tab {
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            border: 1px solid var(--glass);
+            transition: 0.3s;
+        }
+
+        .tab.active {
+            background: var(--primary-glow);
+            color: black;
+            font-weight: bold;
+        }
+
+        /* --- TICKET CARDS --- */
+        .trip-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-left: 5px solid var(--primary-glow);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            align-items: center;
+            transition: 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trip-card:hover {
+            transform: scale(1.01);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .route-info {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .station h3 { font-family: 'Orbitron', sans-serif; color: var(--primary-glow); font-size: 1.4rem; }
+        .station p { font-size: 0.75rem; color: #888; text-transform: uppercase; }
+
+        .plane-icon { color: #555; font-size: 1.5rem; }
+
+        .trip-details { text-align: right; }
+        .trip-details .date { font-weight: 600; margin-bottom: 5px; }
+        .trip-details .train-name { color: var(--accent); font-size: 0.8rem; letter-spacing: 1px; }
+
+        .status-tag {
+            position: absolute;
+            top: 0;
+            right: 0;
+            padding: 5px 15px;
+            font-size: 0.6rem;
+            background: rgba(0, 242, 255, 0.1);
+            color: var(--primary-glow);
+            border-bottom-left-radius: 15px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px;
+            color: #444;
+            font-size: 0.8rem;
+            margin-top: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">VELOCITY</a>
+        <div class="user-profile" style="font-size: 0.9rem;">Command: Traveler_01</div>
+    </header>
+
+    <div class="container">
+        <div class="page-title">
+            <h2>MY TRIPS</h2>
+            <div class="filter-tabs">
+                <div class="tab active">Upcoming</div>
+                <div class="tab">Completed</div>
+            </div>
+        </div>
+
+        <div class="trip-card">
+            <div class="status-tag">Confirmed</div>
+            <div class="station">
+                <p>Origin</p>
+                <h3>CSMT</h3>
+                <p>Mumbai</p>
+            </div>
+            <div class="route-info">
+                <span>-----------</span>
+                <span class="plane-icon">🚆</span>
+                <span>-----------</span>
+            </div>
+            <div class="station" style="text-align: right;">
+                <p>Destination</p>
+                <h3>MAO</h3>
+                <p>Goa (Madgaon)</p>
+            </div>
+            <div class="trip-details" style="grid-column: span 3; margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+                <span class="train-name">KONKAN KANYA EXPRESS (#10111)</span>
+                <span style="margin-left: 20px;" class="date">Departure: 12 Jan 2026 | 23:05</span>
+            </div>
+        </div>
+
+        <div class="trip-card" style="border-left-color: var(--accent);">
+            <div class="status-tag" style="color: var(--accent); background: rgba(255,0,200,0.1);">In Progress</div>
+            <div class="station">
+                <p>Origin</p>
+                <h3>NDLS</h3>
+                <p>New Delhi</p>
+            </div>
+            <div class="route-info">
+                <span>-----------</span>
+                <span class="plane-icon">⚡</span>
+                <span>-----------</span>
+            </div>
+            <div class="station" style="text-align: right;">
+                <p>Destination</p>
+                <h3>BSB</h3>
+                <p>Varanasi Jn</p>
+            </div>
+            <div class="trip-details" style="grid-column: span 3; margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+                <span class="train-name">VANDE BHARAT EXPRESS (#22436)</span>
+                <span style="margin-left: 20px;" class="date">Departure: 05 Jan 2026 | 06:00</span>
+            </div>
+        </div>
+
+        <div class="trip-card">
+            <div class="status-tag">Upcoming</div>
+            <div class="station">
+                <p>Origin</p>
+                <h3>SBC</h3>
+                <p>Bengaluru</p>
+            </div>
+            <div class="route-info">
+                <span>-----------</span>
+                <span class="plane-icon">🚆</span>
+                <span>-----------</span>
+            </div>
+            <div class="station" style="text-align: right;">
+                <p>Destination</p>
+                <h3>MAS</h3>
+                <p>Chennai Central</p>
+            </div>
+            <div class="trip-details" style="grid-column: span 3; margin-top: 15px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 15px;">
+                <span class="train-name">SHATABDI EXPRESS (#12008)</span>
+                <span style="margin-left: 20px;" class="date">Departure: 20 Jan 2026 | 16:20</span>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        &copy; 2026 VELOCITY RAIL | INDIAN RAILWAYS NETWORK NODE
+    </footer>
+
+    <script>
+        // Tab switching logic
+        const tabs = document.querySelectorAll('.tab');
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>

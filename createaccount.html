@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELOCITY | Create Identity</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --accent: #ff00c8;
+            --glass: rgba(255, 255, 255, 0.05);
+            --bg: #05070a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at bottom right, #111, #05070a);
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .logo { font-family: 'Orbitron'; color: var(--primary); text-decoration: none; font-weight: bold; letter-spacing: 2px; }
+
+        /* Signup Container */
+        .signup-wrapper {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .signup-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 30px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.5);
+            position: relative;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        .progress-line {
+            position: absolute;
+            top: 50%; left: 0; height: 2px; width: 100%;
+            background: rgba(255,255,255,0.1);
+            z-index: 1;
+        }
+        .progress-active {
+            position: absolute;
+            top: 50%; left: 0; height: 2px; width: 50%;
+            background: var(--primary);
+            z-index: 2;
+            transition: 0.5s;
+        }
+        .step-circle {
+            width: 30px; height: 30px; background: #222; border: 2px solid #444;
+            border-radius: 50%; z-index: 3; display: flex; align-items: center;
+            justify-content: center; font-size: 0.8rem; transition: 0.3s;
+        }
+        .step-circle.active { border-color: var(--primary); color: var(--primary); box-shadow: 0 0 10px var(--primary); }
+
+        /* Form Logic */
+        .form-step { display: none; animation: fadeIn 0.5s ease; }
+        .form-step.active { display: block; }
+
+        h2 { font-family: 'Orbitron'; margin-bottom: 10px; font-size: 1.5rem; }
+        p.desc { color: #888; font-size: 0.85rem; margin-bottom: 25px; }
+
+        .input-group { margin-bottom: 20px; }
+        .input-group label { display: block; font-size: 0.7rem; color: var(--primary); margin-bottom: 8px; text-transform: uppercase; }
+        .input-group input, .input-group select {
+            width: 100%; padding: 12px; background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: white; outline: none;
+        }
+        .input-group input:focus { border-color: var(--primary); background: rgba(255,255,255,0.1); }
+
+        .btn-row { display: flex; gap: 10px; margin-top: 20px; }
+        button {
+            flex: 1; padding: 14px; border-radius: 10px; border: none; font-weight: bold;
+            cursor: pointer; transition: 0.3s; font-family: 'Orbitron';
+        }
+        .btn-next { background: var(--primary); color: #000; }
+        .btn-next:hover { filter: brightness(1.2); transform: translateY(-2px); }
+        .btn-back { background: transparent; border: 1px solid #444; color: white; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">VELOCITY</a>
+        <a href="login.html" style="color: white; text-decoration: none; font-size: 0.8rem;">Existing User? <span style="color:var(--primary)">Login</span></a>
+    </header>
+
+    <div class="signup-wrapper">
+        <div class="signup-card">
+            
+            <div class="progress-container">
+                <div class="progress-line"></div>
+                <div class="progress-active" id="progressLine"></div>
+                <div class="step-circle active" id="step1Circle">1</div>
+                <div class="step-circle" id="step2Circle">2</div>
+            </div>
+
+            <div class="form-step active" id="step1">
+                <h2>IDENTITY</h2>
+                <p class="desc">Enter your basic transmission details.</p>
+                <div class="input-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="John Doe">
+                </div>
+                <div class="input-group">
+                    <label>Email Frequency</label>
+                    <input type="email" placeholder="explorer@velocity.com">
+                </div>
+                <div class="input-group">
+                    <label>Access Key (Password)</label>
+                    <input type="password" placeholder="••••••••">
+                </div>
+                <button class="btn-next" onclick="nextStep()">Next Protocol</button>
+            </div>
+
+            <div class="form-step" id="step2">
+                <h2>PREFERENCES</h2>
+                <p class="desc">Configure your travel neural links.</p>
+                <div class="input-group">
+                    <label>Preferred Class</label>
+                    <select>
+                        <option>Quantum (First)</option>
+                        <option>Executive Luxe</option>
+                        <option>Standard Neo</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Home Station (India)</label>
+                    <input type="text" placeholder="e.g. New Delhi NDLS">
+                </div>
+                <div class="btn-row">
+                    <button class="btn-back" onclick="prevStep()">Back</button>
+                    <button class="btn-next" onclick="finish()">Create Account</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        function nextStep() {
+            document.getElementById('step1').classList.remove('active');
+            document.getElementById('step2').classList.add('active');
+            document.getElementById('progressLine').style.width = '100%';
+            document.getElementById('step2Circle').classList.add('active');
+        }
+
+        function prevStep() {
+            document.getElementById('step2').classList.remove('active');
+            document.getElementById('step1').classList.add('active');
+            document.getElementById('progressLine').style.width = '50%';
+            document.getElementById('step2Circle').classList.remove('active');
+        }
+
+        function finish() {
+            const card = document.querySelector('.signup-card');
+            card.innerHTML = `
+                <div style="text-align:center; padding: 40px 0;">
+                    <h2 style="color:var(--primary)">REGISTRATION COMPLETE</h2>
+                    <p style="margin: 20px 0; color:#888;">Welcome to the network, Traveler. Your neural link is active.</p>
+                    <button class="btn-next" onclick="location.reload()">Return Home</button>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VELOCITY | Indian Rail Routes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00f2ff;
+            --accent: #ff00c8;
+            --glass: rgba(255, 255, 255, 0.05);
+            --bg: #05070a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        header {
+            padding: 20px 8%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .logo { font-family: 'Orbitron', sans-serif; color: var(--primary); text-decoration: none; font-weight: bold; font-size: 1.5rem; }
+
+        /* Search Section */
+        .search-area {
+            padding: 60px 20px;
+            text-align: center;
+            background: radial-gradient(circle at top, #111827 0%, #05070a 100%);
+        }
+        .search-area h1 { font-family: 'Orbitron', sans-serif; margin-bottom: 20px; letter-spacing: 2px; }
+        
+        .search-bar {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .search-bar input {
+            width: 100%;
+            padding: 15px 25px;
+            border-radius: 30px;
+            border: 1px solid var(--primary);
+            background: rgba(255,255,255,0.05);
+            color: white;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        /* Routes Grid */
+        .routes-grid {
+            max-width: 1100px;
+            margin: -30px auto 50px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 25px;
+            padding: 20px;
+        }
+
+        .route-card {
+            background: var(--glass);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 25px;
+            transition: 0.4s;
+            position: relative;
+            cursor: pointer;
+        }
+        .route-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            background: rgba(0, 242, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 242, 255, 0.1);
+        }
+
+        .route-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .route-tag {
+            background: var(--accent);
+            font-size: 0.6rem;
+            padding: 4px 10px;
+            border-radius: 10px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .path-visual {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 20px 0;
+            position: relative;
+        }
+        .dot { width: 10px; height: 10px; background: var(--primary); border-radius: 50%; box-shadow: 0 0 10px var(--primary); }
+        .line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--primary), transparent); margin: 0 10px; position: relative; }
+        .line::after {
+            content: '🚆';
+            position: absolute;
+            top: -10px;
+            left: 0;
+            animation: moveTrain 3s infinite linear;
+            font-size: 12px;
+        }
+
+        @keyframes moveTrain {
+            0% { left: 0; }
+            100% { left: 90%; }
+        }
+
+        .city-name { font-family: 'Orbitron', sans-serif; font-size: 0.9rem; }
+        .distance { color: #888; font-size: 0.8rem; margin-top: 10px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 10px; }
+
+        footer { text-align: center; padding: 50px; color: #444; border-top: 1px solid rgba(255,255,255,0.05); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">VELOCITY</a>
+        <div style="font-size: 0.8rem; letter-spacing: 2px;">IR-NETWORK MAP</div>
+    </header>
+
+    <div class="search-area">
+        <h1>EXPLORE ROUTES</h1>
+        <div class="search-bar">
+            <input type="text" id="routeSearch" placeholder="Search by City or Train Name..." onkeyup="filterRoutes()">
+        </div>
+    </div>
+
+    <div class="routes-grid" id="routesGrid">
+        <div class="route-card">
+            <div class="route-header">
+                <span class="route-tag">Express</span>
+                <span style="color: var(--primary); font-weight: bold;">#12951</span>
+            </div>
+            <div class="path-visual">
+                <div class="city-name">MUMBAI (BCT)</div>
+                <div class="line"></div>
+                <div class="city-name">DELHI (NDLS)</div>
+            </div>
+            <p style="font-size: 0.8rem; color: #ccc;">Rajdhani Express via Surat, Kota</p>
+            <div class="distance">Approx. 1,384 km | 15h 40m</div>
+        </div>
+
+        <div class="route-card">
+            <div class="route-header">
+                <span class="route-tag" style="background: #00ff88; color: black;">Ultra-Fast</span>
+                <span style="color: var(--primary); font-weight: bold;">#22436</span>
+            </div>
+            <div class="path-visual">
+                <div class="city-name">DELHI (NDLS)</div>
+                <div class="line"></div>
+                <div class="city-name">VARANASI (BSB)</div>
+            </div>
+            <p style="font-size: 0.8rem; color: #ccc;">Vande Bharat Express via Kanpur, Prayagraj</p>
+            <div class="distance">Approx. 759 km | 8h 00m</div>
+        </div>
+
+        <div class="route-card">
+            <div class="route-header">
+                <span class="route-tag" style="background: #ffae00; color: black;">Coastal</span>
+                <span style="color: var(--primary); font-weight: bold;">#12133</span>
+            </div>
+            <div class="path-visual">
+                <div class="city-name">MUMBAI (CSMT)</div>
+                <div class="line"></div>
+                <div class="city-name">MANGALORE (MAJN)</div>
+            </div>
+            <p style="font-size: 0.8rem; color: #ccc;">Konkan Railway via Ratnagiri, Karwar</p>
+            <div class="distance">Approx. 894 km | 14h 30m</div>
+        </div>
+
+        <div class="route-card">
+            <div class="route-header">
+                <span class="route-tag">Superfast</span>
+                <span style="color: var(--primary); font-weight: bold;">#12008</span>
+            </div>
+            <div class="path-visual">
+                <div class="city-name">BANGALORE (SBC)</div>
+                <div class="line"></div>
+                <div class="city-name">CHENNAI (MAS)</div>
+            </div>
+            <p style="font-size: 0.8rem; color: #ccc;">Shatabdi Express via Katpadi</p>
+            <div class="distance">Approx. 362 km | 5h 00m</div>
+        </div>
+
+        <div class="route-card">
+            <div class="route-header">
+                <span class="route-tag" style="background: #7000ff;">Heritage</span>
+                <span style="color: var(--primary); font-weight: bold;">#52541</span>
+            </div>
+            <div class="path-visual">
+                <div class="city-name">NEW JALPAIGURI</div>
+                <div class="line"></div>
+                <div class="city-name">DARJEELING</div>
+            </div>
+            <p style="font-size: 0.8rem; color: #ccc;">Darjeeling Himalayan Railway (Toy Train)</p>
+            <div class="distance">Approx. 88 km | 7h 15m</div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 VELOCITY RAIL | INDIAN RAILWAY DATA NODES ACTIVE
+    </footer>
+
+    <script>
+        function filterRoutes() {
+            let input = document.getElementById('routeSearch').value.toUpperCase();
+            let cards = document.getElementsByClassName('route-card');
+
+            for (let i = 0; i < cards.length; i++) {
+                let text = cards[i].innerText.toUpperCase();
+                if (text.includes(input)) {
+                    cards[i].style.display = "";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+</body>
+</html>

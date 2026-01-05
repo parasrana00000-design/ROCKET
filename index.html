@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROCKET| Next-Gen Rail Travel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* CSS STYLES */
+        :root {
+            --primary-glow: #00f2ff;
+            --accent-pink: #ff00c8;
+            --glass: rgba(255, 255, 255, 0.1);
+            --bg-dark: #05070a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Hero Background with Image */
+        .hero-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('http://googleusercontent.com/image_collection/image_retrieval/7164945361607528477_0');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Animated Overlay Graphics */
+        .glow-circle {
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 300px;
+            height: 300px;
+            background: var(--primary-glow);
+            filter: blur(150px);
+            opacity: 0.2;
+            animation: float 10s infinite alternate;
+        }
+
+        /* Navbar */
+        nav {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            padding: 30px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 4px;
+            font-weight: bold;
+            color: var(--primary-glow);
+            text-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--primary-glow); }
+
+        /* Booking Form Interface */
+        .content {
+            text-align: center;
+            z-index: 2;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #fff, var(--primary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: slideUp 1s ease-out;
+        }
+
+        p.subtitle {
+            margin-bottom: 40px;
+            letter-spacing: 3px;
+            color: #ccc;
+            animation: slideUp 1.2s ease-out;
+        }
+
+        /* Glassmorphism Booking Card */
+        .booking-card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 40px;
+            border-radius: 24px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+            animation: fadeIn 2s ease-in;
+        }
+
+        .input-box {
+            text-align: left;
+        }
+
+        .input-box label {
+            display: block;
+            font-size: 0.7rem;
+            color: var(--primary-glow);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .input-box input, .input-box select {
+            width: 100%;
+            background: rgba(0,0,0,0.3);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 12px;
+            color: white;
+            border-radius: 8px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-box input:focus {
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 10px rgba(0, 242, 255, 0.3);
+        }
+
+        .btn-search {
+            grid-column: span 4;
+            margin-top: 10px;
+            padding: 15px;
+            background: linear-gradient(45deg, var(--primary-glow), var(--accent-pink));
+            border: none;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.4s;
+            letter-spacing: 2px;
+        }
+
+        .btn-search:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 242, 255, 0.4);
+            filter: brightness(1.1);
+        }
+
+        /* Floating Train Animation */
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(-50px) rotate(10deg); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 850px) {
+            .booking-card { grid-template-columns: 1fr 1fr; }
+            h1 { font-size: 2.5rem; }
+            .btn-search { grid-column: span 2; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glow-circle"></div>
+
+    <nav>
+        <div class="logo">ROCKET</div>
+        <div class="nav-links">
+            <a href="schedules.html">Schedules</a>
+            <a href="routes.html">Routes</a>
+            <a href="mytrips.html">My Trips</a>
+             <a href="createaccount.html">create account</a>
+            <a href="login.html" style="border: 1px solid var(--primary-glow); padding: 8px 20px; border-radius: 20px;">Login</a>
+        </div>
+    </nav>
+
+    <div class="hero-container">
+        <div class="content">
+            <h1>Rail Master</h1>
+            <p class="subtitle">EXPERIENCE THE FUTURE OF RAIL TRAVEL</p>
+
+            <div class="booking-card">
+                <div class="input-box">
+                    <label>From Station</label>
+                    <input type="text" placeholder="Enter City..." id="fromStation">
+                </div>
+                <div class="input-box">
+                    <label>To Station</label>
+                    <input type="text" placeholder="Destination..." id="toStation">
+                </div>
+                <div class="input-box">
+                    <label>Departure Date</label>
+                    <input type="date" id="travelDate">
+                </div>
+                <div class="input-box">
+                    <label>Travel Class</label>
+                    <select id="travelClass">
+                        <option>Quantum (First)</option>
+                        <option>Executive Luxe</option>
+                        <option>Standard Neo</option>
+                    </select>
+                </div>
+                <button class="btn-search" onclick="handleBooking()">Initialize Search</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // JS Logic
+        function handleBooking() {
+            const from = document.getElementById('fromStation').value;
+            const to = document.getElementById('toStation').value;
+            const date = document.getElementById('travelDate').value;
+
+            if (!from || !to || !date) {
+                showToast("Please fill all travel sectors.", "error");
+                return;
+            }
+
+            // Trigger visual feedback
+            const btn = document.querySelector('.btn-search');
+            btn.innerHTML = "Syncing with Satellites...";
+            btn.style.opacity = "0.7";
+
+            setTimeout(() => {
+                alert(`🚀 TICKET SCANNER ACTIVE\n\nRoute: ${from} to ${to}\nDeparture: ${date}\nSearching for high-speed connections...`);
+                btn.innerHTML = "Initialize Search";
+                btn.style.opacity = "1";
+            }, 1200);
+        }
+
+        // Set default date to today
+        window.onload = () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('travelDate').setAttribute('min', today);
+            document.getElementById('travelDate').value = today;
+        };
+
+        // Simple Toast UI logic
+        function showToast(msg) {
+            alert(msg);
+        }
+    </script>
+</body>
+</html>
